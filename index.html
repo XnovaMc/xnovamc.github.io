@@ -68,7 +68,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero:after{content:"";position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(8,9,15,.94) 0%,rgba(8,9,15,.72) 45%,rgba(8,9,15,.3) 100%),
   linear-gradient(180deg,transparent 60%,var(--bg) 100%)}
-.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,680px);gap:40px;align-items:center}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .hero-bg video{width:100%;height:100%;object-fit:cover}
 .kicker{display:inline-flex;gap:8px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--gold);background:rgba(8,9,15,.6);border:1px solid rgba(245,197,66,.35);padding:7px 13px;border-radius:999px;margin-bottom:22px}
 .kicker i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);flex:none}
@@ -168,7 +168,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;background:#0b1224}
 .svgc{position:absolute;inset:0}.svgc svg{width:100%;height:100%;display:block}
 .card:hover .cover img{transform:scale(1.05)}
 .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-size:12px;text-align:center;padding:12px}
-.icon{position:absolute;left:16px;bottom:-24px;width:60px;height:60px;border-radius:15px;border:3px solid var(--card);background:#1b2035;overflow:hidden;z-index:2}
+.icon{position:absolute;left:14px;bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.5);width:60px;height:60px;border-radius:15px;border:3px solid var(--card);background:#1b2035;overflow:hidden;z-index:2}
 .icon img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 .tagb{position:absolute;top:12px;right:12px;font-size:11px;font-weight:900;padding:5px 10px;border-radius:8px;background:rgba(8,9,15,.82);color:var(--gold)}
 .card .body{padding:34px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
@@ -188,6 +188,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;background:#0b1224}
 .gal{columns:3 260px;column-gap:14px}
 .gal .g{break-inside:avoid;margin-bottom:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,var(--blue2),#0d1124);cursor:zoom-in;position:relative;min-height:120px}
 .gal .g img{width:100%;height:auto;transition:transform .5s}
+.gal .g.v{aspect-ratio:16/10}
 .gal .g:hover img{transform:scale(1.04)}
 .gal .g span{position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:800;background:rgba(8,9,15,.78);padding:4px 9px;border-radius:7px}
 
@@ -238,7 +239,13 @@ a.cp:hover{border-color:var(--line2)}
 .csubmit a{color:var(--gold);font-weight:800}
 @media(max-width:820px){.crow{grid-template-columns:48px 1fr auto;gap:8px 12px;align-items:start}.crow img,.crow .noimg{width:48px;height:48px;grid-row:span 3}.crow>div:nth-child(2){grid-column:2/4}.crow p{grid-column:2/4}.crow .st{grid-column:2;justify-self:start;align-self:center}.crow .cbtn{grid-column:3;justify-self:end}.crow .cbtn.off{display:none}}
 
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.crail{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);padding:6px 0}
+.ctrack{display:flex;gap:16px;width:max-content;animation:crun 38s linear infinite}
+.crail:hover .ctrack{animation-play-state:paused}
+@keyframes crun{to{transform:translateX(-50%)}}
+.ctrack .ci{width:190px;flex:none}
+.ci .mi.svgi{padding:0;overflow:hidden}.ci .mi.svgi svg{width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.ctrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
 .ci{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:8px}
 .ci:hover{border-color:rgba(124,200,255,.5);transform:translateY(-3px)}
 .ci img,.ci .mi{width:64px;height:64px;border-radius:15px;object-fit:cover;background:var(--bg2);display:grid;place-items:center;font-size:28px}
@@ -295,6 +302,7 @@ a.cp:hover{border-color:var(--line2)}
 .panel h3{font-size:24px;font-weight:900;margin-bottom:6px}
 .panel>p{color:var(--muted);font-size:15px;margin-bottom:20px}
 .list{display:grid;gap:10px}
+button.item{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);transition:.2s}
 .item:hover{border-color:var(--gold);transform:translateX(3px)}
 .item .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none}
@@ -375,7 +383,7 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
   <div class="wrap">
     <a href="#top" class="logo"><img id="navLogo" alt=""><span class="brand">Xnova <b>Studios</b></span></a>
     <div class="links" id="links">
-      <a href="#showcase" data-t="n_show">Showcase</a>
+      <a href="#galeria" data-t="n_gal">Galería</a>
       <a href="#proyectos" data-t="n_proj">Proyectos</a>
       <a href="#compatibilidad" data-t="n_comp">Compatibles</a>
       <a href="#instalar" data-t="n_inst">Ayuda</a>
@@ -402,25 +410,15 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
         <a class="btn btn-gold" id="heroCF" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
           <span data-t="h_cf">Descargar en CurseForge</span></a>
-        <a class="btn btn-dark" href="#showcase"><span data-t="h_see">Ver en acción</span> ↓</a>
+        <a class="btn btn-dark" href="#galeria"><span data-t="h_see">Ver en acción</span> ↓</a>
       </div>
       <div class="counter" id="counter"></div>
-    </div>
+      <div class="hero-stack" id="heroStack"></div>
+  </div>
   </div>
 </header>
 
 <div class="marquee"><div class="track" id="track"></div></div>
-
-<!-- SHOWCASE -->
-<section id="showcase">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><div class="eyebrow">Showcase</div><h2 data-t="s_title">Míralo en movimiento</h2></div>
-      <p class="sub" data-t="s_sub">Toca cualquier clip para verlo en grande.</p>
-    </div>
-    <div class="show rv" id="show"></div>
-  </div>
-</section>
 
 <!-- PROJECTS -->
 <section id="proyectos" class="alt">
@@ -433,6 +431,18 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
     <div class="featured rv" id="featured"></div>
     <div class="grid" id="grid"></div>
     <div class="ad-slot" data-t="ad">Espacio para anuncio</div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow" data-t="g_eye">Galería</div><h2 data-t="g_title">Videos, capturas y GIFs</h2></div>
+      <p class="sub" data-t="g_sub">Toca cualquiera para verlo en grande.</p>
+    </div>
+    <div class="gtabs" id="gtabs"></div>
+    <div class="gal rv" id="gal"></div>
   </div>
 </section>
 
@@ -456,7 +466,7 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
       <div><div class="eyebrow" data-t="c_eye">Compatibilidad</div><h2 id="cTitle">Packs compatibles con Xnova</h2>
         <p class="sub" style="margin-left:auto;margin-right:auto" data-t="c_sub">De Xnova y de otros creadores de la comunidad.</p></div>
     </div>
-    <div class="cgrid rv" id="cgrid"></div>
+    <div class="crail rv"><div class="ctrack" id="cgrid"></div></div>
     <div class="cfoot">
       <button class="btn btn-dark" id="openList" type="button"><span id="openListTxt">Ver la lista completa</span></button>
       <a class="btn btn-dark" id="cAdd" target="_blank" rel="noopener" data-t="c_addcta">¿Hiciste uno? Avísame</a>
@@ -589,7 +599,8 @@ const CONFIG={
     curseforge:"https://www.curseforge.com/members/xnovasm/projects",
     remastered:"https://www.curseforge.com/minecraft-bedrock/texture-packs/xnova-remastered",
     mcpedl:"",                                   // tu perfil de MCPEDL
-    discord:"https://discord.gg/rhv9M9kyMy",     // verifica que sea LA NOVIZA
+    discord:"https://discord.gg/rhv9M9kyMy",
+    discordUser:"oscxr_nm",     // verifica que sea LA NOVIZA
     youtube:"https://www.youtube.com/@omnova28",
     tiktok:"https://www.tiktok.com/@xnovasm",
     github:"https://github.com/XnovaMc",
@@ -602,6 +613,8 @@ const CONFIG={
   },
   logo:"img/logo.gif|"+CF+"avatars/thumbnails/2239/629/256/256/639311710108436931.gif",
   heroImg:"img/hero.mp4",
+  heroFallback:R+"description_cdb584a0-27a5-4f6e-ab85-db300368449a.gif",
+  heroStack:[R+"description_d5172bbe-ec15-49f7-a900-7ef5bade34a6.gif",CF+"attachments/2161/550/screenshot_20261107_102235_minecraft-jpg.jpg",CF+"attachments/description/1528285/description_a0a5a104-d477-45f4-bd55-6ee12c47e598.gif"],
 
   counter:[
     {v:"2.7M+",es:"descargas",en:"downloads"},
@@ -612,30 +625,23 @@ const CONFIG={
   marquee:{es:["Animaciones en primera persona","Ítems 3D","Tótems 3D","Inspecciones","Windows","Android","iOS","Gratis","Personalizable","HoloPrint compatible"],
            en:["First-person animations","3D items","3D totems","Inspect animations","Windows","Android","iOS","Free","Customizable","HoloPrint compatible"]},
 
-  showcase:[
-    {src:"img/combate.mp4",es:"Combate con ballesta y espada",en:"Crossbow and sword combat"},
-    {src:"img/mineria.mp4",es:"Minería con los dos picos",en:"Mining with both pickaxes"},
-    {src:CF+"attachments/2161/550/screenshot_20261107_102235_minecraft-jpg.jpg",es:"Herramientas 3D",en:"3D tools"},
-    {src:CF+"attachments/description/1528285/description_a0a5a104-d477-45f4-bd55-6ee12c47e598.gif",es:"Relic Totems 3D",en:"Relic Totems 3D"}
-  ],
-
   projects:[
     {name:"Xnova Remastered",type:"pack",tag:"1.4",dl:"1.9M",featured:true,
      es:"Pack de animaciones en primera persona, personalizable de todas las formas posibles. Mi proyecto principal.",
      en:"A first-person animation pack, customizable in every possible way. My main project.",
-     cover:"img/remastered.mp4",
+     cover:"img/remastered.mp4",coverFb:CF+"attachments/2161/593/screenshot_20261107_100223_minecraft-jpg.jpg",
      icon:CF+"avatars/thumbnails/2239/629/256/256/639311710108436931.gif",
      link:"https://www.curseforge.com/minecraft-bedrock/texture-packs/xnova-remastered",
      feat:{es:["Modos de mano con panel de control","Capas 3D de skin para Steve y Alex","Modelos 3D nuevos para ítems y herramientas","Opacidad y tamaño de ítems ajustables"],
            en:["Hand modes with a control panel","3D skin layers for Steve and Alex","New 3D models for items and tools","Adjustable item opacity and size"]}},
     {name:"Relic Totems 3D",type:"pack",dl:"152.8K",
      es:"Réplicas 3D de tótems que pueden usar tu propia skin.",en:"Small 3D totem replicas that can use your own skin.",
-     cover:CF+"attachments/description/1528285/description_a0a5a104-d477-45f4-bd55-6ee12c47e598.gif"+CF+"attachments/2188/243/1036800711-jpg.jpg",icon:CF+"avatars/thumbnails/2197/513/256/256/639300373917577945.jpg",
+     cover:CF+"attachments/description/1528285/description_a0a5a104-d477-45f4-bd55-6ee12c47e598.gif|"+CF+"attachments/2188/243/1036800711-jpg.jpg",icon:CF+"avatars/thumbnails/2197/513/256/256/639300373917577945.jpg",
      link:"https://www.curseforge.com/minecraft-bedrock/texture-packs/relic-totems-3d",
      feat:{es:["Tótems mini con tu skin","Formatos Steve y Alex","Compatible con Xnova"],en:["Mini totems with your skin","Steve and Alex formats","Works with Xnova"]}},
     {name:"Xnova 3D Items+",type:"pack",dl:"31.9K",
      es:"Da un look 3D a la mayoría de ítems del inventario.",en:"Gives most inventory items a 3D look.",
-     cover:CF+"attachments/2268/353/1037858545-jpg.jpg"+CF+"attachments/2268/353/1037858545-jpg.jpg",icon:CF+"avatars/thumbnails/2225/498/256/256/639307941319467854.png",
+     cover:CF+"attachments/2268/353/1037858545-jpg.jpg|"+CF+"attachments/2268/355/1037858577-jpg.jpg",icon:CF+"avatars/thumbnails/2225/498/256/256/639307941319467854.png",
      link:"https://www.curseforge.com/minecraft-bedrock/texture-packs/xnova-3d-items",
      feat:{es:["Cientos de ítems en 3D","La comida se encoge al comerla","Posición, rotación y tamaño ajustables"],en:["Hundreds of 3D items","Food shrinks as you eat it","Adjustable position, rotation and size"]}},
     {name:"Nova Motion",type:"pack",dl:"10.8K",
@@ -645,7 +651,7 @@ const CONFIG={
      feat:{es:["Tercera persona fluida","Ligero en rendimiento","Combina con Xnova Remastered"],en:["Smooth third person","Light on performance","Pairs with Xnova Remastered"]}},
     {name:"Xnova Settings UI",type:"pack",dl:"9.9K",gal:"Settings UI",
      es:"Mejora el aspecto y la transparencia de los menús de ajustes.",en:"Improves the look and transparency of settings menus.",
-     cover:CF+"attachments/description/1798882/description_6ce423c1-f298-4111-b9a1-a2f921a9ce1d.gif"+CF+"attachments/2186/852/screen_recording_20261111_143354_minecraft-gif.gif",icon:CF+"avatars/thumbnails/2196/704/256/256/639300182928048754.png",
+     cover:CF+"attachments/description/1798882/description_6ce423c1-f298-4111-b9a1-a2f921a9ce1d.gif|"+CF+"attachments/2186/852/screen_recording_20261111_143354_minecraft-gif.gif",icon:CF+"avatars/thumbnails/2196/704/256/256/639300182928048754.png",
      link:"https://www.curseforge.com/minecraft-bedrock/texture-packs/xnova-settings-ui",
      feat:{es:["Menús más limpios","Versión transparente","Para cualquier pack"],en:["Cleaner menus","Transparent version","Works with any pack"]}},
     {name:"Xnova HoloBridge",type:"tool",tag:"Web",
@@ -702,7 +708,7 @@ const CONFIG={
      es:"Herramientas mejoradas. Lista a Xnova Remastered como dependencia opcional.",en:"Upgraded tools. Lists Xnova Remastered as an optional dependency.",link:"https://www.curseforge.com/minecraft-bedrock/texture-packs/riky-maffin-a-s-tools-bedrock"},
     {name:"Shard Reforge",by:"ZeldaBay",group:"community",status:"opt",img:CF+"avatars/thumbnails/2230/118/256/256/639309145577970899.jpg",
      es:"Pack inspirado en un videojuego. Lista a Xnova Remastered como dependencia opcional.",en:"A game-inspired pack. Lists Xnova Remastered as an optional dependency.",link:"https://www.curseforge.com/minecraft-bedrock/texture-packs/shard-reforge"},
-    {name:"HoloPrint",by:"SuperLlama88888",group:"tool",status:"part",img:"https://holoprint-mc.github.io/assets/banner.png",
+    {name:"HoloPrint",by:"Xnova HoloBridge",group:"tool",status:"part",img:"",svg:"holo",
      es:"Funciona usando Xnova HoloBridge. Los botones del HUD solo funcionan en modo Vanilla.",en:"Works through Xnova HoloBridge. HUD buttons only work in Vanilla mode.",link:"https://xnovamc.github.io/xnova-holobridge/"}
   ],
 
@@ -746,7 +752,7 @@ es:{n_comp:"Compatibles",m_title:"Packs compatibles",cp_title:n=>`${n} packs com
  q_eye:"Preguntas frecuentes",
  co_title:"Únete a la comunidad",co_sub:"Avances, betas, reportes de bugs y votaciones para lo que viene.",
  su_title:"Apoya Xnova",su_sub:"Todos mis packs son gratis. Si te gustan, tu apoyo me ayuda a seguir creando.",
- d_s:"LA NOVIZA · casi 9.000 miembros",y_s:"Videos y tutoriales",t_s:"Clips y avances",g_s:"Herramientas y código",
+ du_s:"Mi Discord personal · toca para copiar",du_ok:"¡Copiado!",n_gal:"Galería",g_eye:"Galería",g_title:"Videos, capturas y GIFs",g_sub:"Toca cualquiera para verlo en grande.",d_s:"LA NOVIZA · casi 9.000 miembros",y_s:"Videos y tutoriales",t_s:"Clips y avances",g_s:"Herramientas y código",
  k_s:"Un café o una membresía",p_s:"Donación directa",so_s:"Para Indonesia y el sudeste asiático",
  pa_title:"¿Quieres un servidor de Minecraft?",pa_sub:"Espacio para tu partner de hosting o anuncio patrocinado.",pa_cta:"Ver oferta",
  cta_title:"Dale vida a tu Minecraft",cta_sub:"Más de 2,7 millones de descargas. Únete a los jugadores que ya usan Xnova.",cta_dc:"Entrar al Discord",
@@ -775,7 +781,7 @@ en:{n_comp:"Compatible",m_title:"Compatible packs",cp_title:n=>`${n} packs compa
  q_eye:"FAQ",
  co_title:"Join the community",co_sub:"Sneak peeks, betas, bug reports and votes on what comes next.",
  su_title:"Support Xnova",su_sub:"All my packs are free. If you enjoy them, your support helps me keep creating.",
- d_s:"LA NOVIZA · almost 9,000 members",y_s:"Videos & tutorials",t_s:"Clips & previews",g_s:"Tools & code",
+ du_s:"My personal Discord · tap to copy",du_ok:"Copied!",n_gal:"Gallery",g_eye:"Gallery",g_title:"Videos, screenshots & GIFs",g_sub:"Tap any to view it full size.",d_s:"LA NOVIZA · almost 9,000 members",y_s:"Videos & tutorials",t_s:"Clips & previews",g_s:"Tools & code",
  k_s:"A coffee or a membership",p_s:"Direct donation",so_s:"For Indonesia & Southeast Asia",
  pa_title:"Want a Minecraft server?",pa_sub:"Space for your hosting partner or sponsored ad.",pa_cta:"See offer",
  cta_title:"Bring your Minecraft to life",cta_sub:"Over 2.7 million downloads. Join the players already using Xnova.",cta_dc:"Join the Discord",
@@ -842,13 +848,15 @@ function bindZoom(sel,list){document.querySelectorAll(sel).forEach((el,i)=>el.on
 
 function renderCounter(){$("counter").innerHTML=CONFIG.counter.map(c=>`<div><b>${esc(c.v)}</b><span>${esc(c[lang])}</span></div>`).join("")}
 function renderMarquee(){const w=CONFIG.marquee[lang];$("track").innerHTML=[...w,...w].map(x=>`<span>${esc(x)}</span>`).join("")}
-function renderShow(){
-  const list=CONFIG.showcase.slice(0,6).map(s=>({src:s.src,cap:s[lang]}));
-  $("show").innerHTML=list.map((s,i)=>`<div class="clip c${i}">${isVid(s.src)?VID(s.src,s.cap):`<img ${IMG(s.src)} alt="${esc(s.cap)}" loading="lazy">`}${isGif(first(s.src))?'<em class="gif">GIF</em>':""}<span>${esc(s.cap)}</span></div>`).join("");
-  bindZoom("#show .clip",list);
-}
-const box=(arr,cls)=>arr.map(f=>`<div class="${cls}"><i>${f.i}</i><b>${esc(f[lang][0])}</b><p>${esc(f[lang][1])}</p></div>`).join("");
 
+function renderGallery(){
+  if(!CONFIG.gallery[gtab])gtab=Object.keys(CONFIG.gallery)[0];
+  $("gtabs").innerHTML=Object.keys(CONFIG.gallery).map(k=>`<button class="chip ${gtab===k?"on":""}" data-g="${esc(k)}">${esc(k)}</button>`).join("");
+  document.querySelectorAll("#gtabs .chip").forEach(b=>b.onclick=()=>{gtab=b.dataset.g;renderGallery()});
+  const list=CONFIG.gallery[gtab].map(([src,cap])=>({src,cap:cap||gtab}));
+  $("gal").innerHTML=list.map(g=>`<div class="g${isVid(g.src)?" v":""}">${isVid(g.src)?VID(g.src,g.cap):`<img ${IMG(g.src)} alt="${esc(g.cap)}" loading="lazy">`}${g.cap&&g.cap!==gtab&&g.cap!=="GIF"?`<span>${esc(g.cap)}</span>`:""}</div>`).join("");
+  bindZoom("#gal .g",list);watchVideos();
+}
 function renderFilters(){
   $("filters").innerHTML=["all","pack","tool"].map(k=>`<button class="chip ${filter===k?"on":""}" data-f="${k}">${t("f_"+k)}</button>`).join("");
   document.querySelectorAll("#filters .chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderFilters();renderProjects()});
@@ -903,11 +911,12 @@ const G=["xnova","community","tool"];let cfilter="all",cq="";
 function renderCompatGrid(){
   const n=CONFIG.compat.length;
   $("cTitle").textContent=t("cp_title",n);$("openListTxt").textContent=t("cp_all",n);
-  $("cgrid").innerHTML=CONFIG.compat.map(c=>{
-    const img=c.img?`<img ${IMG(c.img)} alt="" loading="lazy">`:MONO(c.name);
+  const one=CONFIG.compat.map(c=>{
+    const img=c.svg?`<div class="mi svgi">${COVERS[c.svg]}</div>`:c.img?`<img ${IMG(c.img)} alt="" loading="lazy">`:MONO(c.name);
     const inner=`${img}<b>${esc(c.name)}</b><small>${esc(c.by)}</small><span class="st ${c.status}">${t(c.status)}</span>`;
     return c.link?`<a class="ci" href="${esc(c.link)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="ci">${inner}</div>`;
   }).join("");
+  $("cgrid").innerHTML=one+one.replace(/<a class="ci"/g,'<a class="ci" aria-hidden="true" tabindex="-1"');
 }
 function renderCompatList(){
   $("cfilters").innerHTML=["all",...G].map(k=>`<button class="chip ${cfilter===k?"on":""}" data-c="${k}">${t("cf_"+k)}</button>`).join("");
@@ -918,7 +927,7 @@ function renderCompatList(){
   let html="",n=0;
   G.forEach(g=>{const it=CONFIG.compat.filter(c=>c.group===g&&ok(c));if(!it.length)return;n+=it.length;
     html+=`<div class="cgroup">${t("cg_"+g)}<em>${it.length}</em></div>`+it.map(c=>{
-      const img=c.img?`<img ${IMG(c.img)} alt="" loading="lazy">`:MONO(c.name);
+      const img=c.svg?`<div class="mi svgi">${COVERS[c.svg]}</div>`:c.img?`<img ${IMG(c.img)} alt="" loading="lazy">`:MONO(c.name);
       const btn=c.link?`<a class="cbtn" href="${esc(c.link)}" target="_blank" rel="noopener">${t("c_see")}</a>`:`<span class="cbtn off">-</span>`;
       return `<div class="crow">${img}<div><b>${esc(c.name)}</b><small>${esc(c.by)}</small></div><p>${esc(c[lang])}</p><span class="st ${c.status}">${t(c.status)}</span>${btn}</div>`;}).join("")});
   $("clist").innerHTML=html;$("clist").classList.toggle("hidden",!n);
@@ -943,8 +952,9 @@ function listItems(items){
   return items.filter(i=>L[i.k]).map(i=>`<a class="item" href="${i.k==="email"?"mailto:"+esc(L[i.k]):esc(L[i.k])}" target="_blank" rel="noopener">
     <div class="ic" style="background:${bg[i.k]}">${ICON[i.k]}</div><div><b>${i.n}</b><span>${t(i.d)}</span></div><em>→</em></a>`).join("");
 }
+function copyUser(){navigator.clipboard&&navigator.clipboard.writeText(L.discordUser).then(()=>{const e=$("duTxt");if(e){e.textContent=t("du_ok");setTimeout(()=>e.textContent=t("du_s"),1800)}})}
 function renderContact(){
-  $("social").innerHTML=listItems([{k:"discord",n:"Discord",d:"d_s"},{k:"youtube",n:"YouTube",d:"y_s"},{k:"tiktok",n:"TikTok",d:"t_s"},{k:"github",n:"GitHub",d:"g_s"}]);
+  $("social").innerHTML=(L.discordUser?`<button class="item" type="button" onclick="copyUser()"><div class="ic" style="background:${bg.discord}">${ICON.discord}</div><div><b>@${esc(L.discordUser)}</b><span id="duTxt">${t("du_s")}</span></div><em>⧉</em></button>`:"")+listItems([{k:"discord",n:"Discord",d:"d_s"},{k:"youtube",n:"YouTube",d:"y_s"},{k:"tiktok",n:"TikTok",d:"t_s"},{k:"github",n:"GitHub",d:"g_s"}]);
   $("support").innerHTML=listItems([{k:"kofi",n:"Ko-fi",d:"k_s"},{k:"paypal",n:"PayPal",d:"p_s"},{k:"sociabuzz",n:"Sociabuzz",d:"so_s"}]);
   $("socials").innerHTML=["discord","youtube","tiktok","github","curseforge","mcpedl","kofi"].filter(k=>L[k]).map(k=>`<a href="${esc(L[k])}" target="_blank" rel="noopener" aria-label="${k}" style="background:${bg[k]}">${ICON[k]}</a>`).join("");
   $("fProj").innerHTML=CONFIG.projects.filter(p=>p.link).map(p=>`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join("");
@@ -960,13 +970,19 @@ function applyText(){
   $("langBtn").textContent=lang==="es"?"EN":"ES";
 }
 let vio;
+function vidFail(v){
+  if(v.closest(".hero-bg")){const im=document.createElement("img");im.src=CONFIG.heroFallback;im.alt="";im.style.cssText="width:100%;height:100%;object-fit:cover";v.replaceWith(im);return}
+  const g=v.closest(".gal .g");if(g){g.remove();return}
+  const p=CONFIG.projects.find(x=>x.cover===v.getAttribute("src"));
+  if(p&&p.coverFb){const im=document.createElement("img");im.src=p.coverFb;im.alt="";v.replaceWith(im)}
+}
 function watchVideos(){
   const vs=document.querySelectorAll("video:not(#lbVid)");
   if(!("IntersectionObserver" in window)){vs.forEach(v=>v.play().catch(()=>{}));return}
   vio=vio||new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.2});
-  vs.forEach(v=>vio.observe(v));
+  vs.forEach(v=>{if(!v.dataset.w){v.dataset.w=1;v.addEventListener("error",()=>vidFail(v),true);}vio.observe(v)});
 }
-function render(){applyText();renderCounter();renderMarquee();renderShow();renderFilters();renderProjects();renderInstall();renderCompatGrid();if($("modal").classList.contains("open"))renderCompatList();renderWork();renderFaq();renderContact();observe();watchVideos()}
+function render(){applyText();renderCounter();renderMarquee();renderFilters();renderProjects();renderGallery();renderInstall();renderCompatGrid();if($("modal").classList.contains("open"))renderCompatList();renderWork();renderFaq();renderContact();observe();watchVideos()}
 
 /* imágenes que no cargan: se ocultan con un respaldo limpio */
 document.addEventListener("error",e=>{
@@ -975,6 +991,7 @@ document.addEventListener("error",e=>{
   img.classList.add("broken");
   if(img.dataset.svg&&COVERS[img.dataset.svg]){const d=document.createElement("div");d.className="svgc";d.innerHTML=COVERS[img.dataset.svg];img.replaceWith(d);return}
   const icon=img.closest(".icon,.ficon");if(icon){icon.remove();return}
+  const gt=img.closest(".gal .g");if(gt){gt.remove();return}
   const tile=img.closest(".g,.thumbs>div");if(tile){tile.remove();return}
   if(img.closest(".crow,.ci")){const n=img.closest(".crow,.ci").querySelector("b");const t=document.createElement("div");t.innerHTML=MONO(n?n.textContent:"X");img.replaceWith(t.firstChild);return}
   const cover=img.closest(".cover,.fimg");
@@ -985,6 +1002,7 @@ document.addEventListener("error",e=>{
 
 /* fijos */
 setImg($("navLogo"),CONFIG.logo);setImg($("footLogo"),CONFIG.logo);
+$("heroStack").innerHTML=CONFIG.heroStack.map((x,i)=>`<div class="sh sh${i+1} float"><img ${IMG(x)} alt=""></div>`).join("");
 if(isVid(CONFIG.heroImg)){$("heroImg").outerHTML=VID(CONFIG.heroImg,"")}else setImg($("heroImg"),CONFIG.heroImg);
 const main=L.remastered||L.curseforge;
 ["heroCF","navDl","ctaCF"].forEach(id=>setLink($(id),main));
