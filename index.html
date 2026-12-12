@@ -160,10 +160,15 @@ h2{font-size:clamp(30px,4.2vw,50px);font-weight:900;letter-spacing:-1.2px;line-h
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
 .card{cursor:pointer}
 .slw{position:absolute;inset:0;overflow:hidden}
+.card,.featured,.cover,.fimg,.sla,.sld,.ctrack,.gal .g{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.cover img,.fimg img,.slw img,.slw video,.ctrack img,.gal img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+.card h3,.card p,.featured h3,.featured p,.fl li{-webkit-user-select:text;user-select:text}
 .slw .sl{position:absolute;inset:0;opacity:0;transition:opacity .55s ease}
 .slw .sl.on{opacity:1}
 .slw .sl img,.slw .sl video,.slw .sl .svgc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .slw .sl video{object-position:50% 72%}
+.slw .sl.sq,.gal .g.sq{background:radial-gradient(ellipse at center,#1f3c8c 0%,#1c3170 55%,#16295f 100%)}
+.slw .sl.sq video,.slw .sl.sq img,.gal .g.sq video,.gal .g.sq img{object-fit:contain;object-position:center}
 .sla{position:absolute;top:50%;translate:0 -50%;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(8,12,24,.55);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.9;transition:.2s}
 .sla:hover{background:var(--gold);color:#1a1300;border-color:var(--gold)}
 .sla.prev{left:10px}.sla.next{right:10px}
@@ -523,19 +528,6 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
   </div>
 </section>
 
-<!-- INSTALL -->
-<section id="instalar" class="alt">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><div class="eyebrow" data-t="i_eye">Ayuda</div><h2 data-t="i_title">Instalar y preguntas frecuentes</h2></div>
-    </div>
-    <div class="helpgrid rv">
-      <div class="install" id="install"></div>
-      <div class="faq" id="faqList"></div>
-    </div>
-  </div>
-</section>
-
 <!-- COMPAT -->
 <section id="compatibilidad">
   <div class="wrap">
@@ -562,6 +554,19 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
       <button class="btn btn-gold" id="workBtn" type="button"><span data-t="w_cta">Escríbeme por Discord</span> →</button>
     </div>
     <div class="svc rv" id="svc"></div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section id="instalar" class="alt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow" data-t="i_eye">Ayuda</div><h2 data-t="i_title">Instalar y preguntas frecuentes</h2></div>
+    </div>
+    <div class="helpgrid rv">
+      <div class="install" id="install"></div>
+      <div class="faq" id="faqList"></div>
+    </div>
   </div>
 </section>
 
@@ -657,6 +662,7 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
    ========================================================= */
 const CF="https://media.forgecdn.net/";
 const R=CF+"attachments/description/1626908/";
+const NM=CF+"attachments/description/1828927/";
 const CONFIG={
   links:{
     curseforge:"https://www.curseforge.com/members/xnovasm/projects",
@@ -746,7 +752,16 @@ const CONFIG={
     "Settings UI":[
       [CF+"attachments/description/1798882/description_6ce423c1-f298-4111-b9a1-a2f921a9ce1d.gif","GIF"],[CF+"attachments/2186/852/screen_recording_20261111_143354_minecraft-gif.gif","GIF"],
       [CF+"attachments/2186/943/screenshot_20261111_144951_minecraft-jpg.jpg",""],[CF+"attachments/2186/944/screenshot_20261111_145258_minecraft-jpg.jpg",""]],
-    "Nova Motion":[[CF+"attachments/2323/381/cover_a_lineup_1440x680-png.png",""]]
+    "Nova Motion":[
+      [CF+"attachments/2323/381/cover_a_lineup_1440x680-png.png",""],
+      [NM+"description_a91d6a50-638f-4c68-9775-1d8af5004ebd.gif",""],
+      [NM+"description_600c8e2e-ec84-4992-bd44-66661f826bcb.gif",""],
+      [NM+"description_4b970881-5b85-4aeb-8c12-c05d4f1b6b33.gif",""],
+      [NM+"description_b107c5e9-1093-416c-b59c-db06189d7d7b.gif",""],
+      [NM+"description_770f9213-20d7-4061-b63a-bf4349dbf787.gif",""],
+      [NM+"description_8dd59ba4-d763-4bd3-9a3e-88d1ee8c722d.gif",""],
+      [NM+"description_107e677d-5a8f-4043-83f4-2f4402637ec4.gif",""],
+      [NM+"description_ae4571fc-aaf2-476c-a3c5-04e0624747d0.gif",""]]
   },
 
   install:[
@@ -918,7 +933,7 @@ function renderGallery(){
   document.querySelectorAll("#gtabs .chip").forEach(b=>b.onclick=()=>{gtab=b.dataset.g;galAll=false;renderGallery()});
   const list=CONFIG.gallery[gtab].map(([src,cap])=>({src,cap:cap||gtab}));
   const LIM=6;
-  $("gal").innerHTML=list.map((g,i)=>`<div class="g${isVid(g.src)?" v":""}${!galAll&&i>=LIM?" xtra":""}">${isVid(g.src)?VID(g.src,g.cap):`<img ${IMG(g.src)} alt="${esc(g.cap)}" loading="lazy">`}${g.cap&&g.cap!==gtab&&g.cap!=="GIF"?`<span>${esc(g.cap)}</span>`:""}</div>`).join("");
+  $("gal").innerHTML=list.map((g,i)=>`<div class="g${isVid(g.src)?" v":""}${/(^|\/)nm-|1828927\/description_/.test(first(g.src))?" sq":""}${!galAll&&i>=LIM?" xtra":""}">${isVid(g.src)?VID(g.src,g.cap):`<img ${IMG(g.src)} alt="${esc(g.cap)}" loading="lazy">`}${g.cap&&g.cap!==gtab&&g.cap!=="GIF"?`<span>${esc(g.cap)}</span>`:""}</div>`).join("");
   bindZoom("#gal .g",list);watchVideos();
   const extra=list.length-LIM,mb=$("galMore");
   mb.classList.toggle("hidden",extra<=0);
@@ -933,7 +948,7 @@ function moreBlock(p){
   const fl=p.feat?`<ul class="fl">${p.feat[lang].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
   return fl?`<div class="mwrap"><div class="min">${fl}</div></div>`:"";
 }
-function slidesOf(p){const out=[];const add=x=>{if(x&&!out.includes(x))out.push(x)};add(p.cover);galFor(p).forEach(([src])=>add(src));return out}
+function slidesOf(p){const out=[],seen=new Set();const key=x=>first(x).split("?")[0].replace(/^img\//,"").toLowerCase();const add=x=>{if(!x)return;const k=key(x);if(seen.has(k))return;seen.add(k);out.push(x)};add(p.cover);galFor(p).forEach(([src])=>add(src));return out}
 function sliderHTML(p){
   const n=slidesOf(p).length;
   const ctr=n>1?`<button class="sla prev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="sla next" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button><div class="sld">${Array.from({length:Math.min(n,8)},(_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div>`:"";
@@ -966,11 +981,11 @@ function initSlider(box,p){
   const cur=()=>wrap.querySelector(".sl.on");
   const stop=()=>{clearTimeout(timer);const v=cur()&&cur().querySelector("video");if(v)v.pause()};
   const arm=()=>{clearTimeout(timer);if(!visible||document.hidden)return;const v=cur()&&cur().querySelector("video");
-    if(v){v.muted=true;v.loop=false;v.play().catch(()=>{});v.onended=()=>go(1,true);timer=setTimeout(()=>go(1,true),12000)}else timer=setTimeout(()=>go(1,true),4200)};
+    if(v){v.muted=true;v.loop=false;const t0=Date.now();v.play().catch(()=>{});v.onended=()=>{if(Date.now()-t0<5500){v.currentTime=0;v.play().catch(()=>{})}else go(1,true)};timer=setTimeout(()=>go(1,true),12000)}else timer=setTimeout(()=>go(1,true),4200)};
   function show(n){
     if(busy)return;busy=true;
     n=(n+list.length)%list.length;const src=list[n];
-    const layer=document.createElement("div");layer.className="sl";
+    const layer=document.createElement("div");layer.className="sl"+(/(^|\/)nm-|1828927\/description_/.test(first(src))?" sq":"");
     if(isVid(src))layer.innerHTML=`<video src="${esc(first(src))}" poster="${esc(poster(src))}" muted playsinline preload="auto"></video>`;
     else layer.innerHTML=`<img ${IMG(src)} alt="" data-sl="1">`;
     const media=layer.firstElementChild;let done=false;
