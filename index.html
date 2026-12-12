@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xnova MC — Animaciones y packs para Minecraft Bedrock</title>
+<title>Xnova Studios — Animaciones y packs para Minecraft Bedrock</title>
 <meta name="description" content="Xnova Remastered, Relic Totems 3D, Xnova 3D Items+ y más. Animaciones en primera persona, ítems 3D y herramientas gratis para Minecraft Bedrock. Más de 2,7 millones de descargas.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Xnova MC — Packs para Minecraft Bedrock">
@@ -11,7 +11,8 @@
 <meta property="og:image" content="https://media.forgecdn.net/attachments/2161/550/screenshot_20261107_102235_minecraft-jpg.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0c14">
-<link rel="icon" href="https://media.forgecdn.net/avatars/thumbnails/2239/629/256/256/639311710108436931.gif">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
 
@@ -45,7 +46,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:80;transition:.3s}
 nav.solid{background:rgba(8,9,15,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
 .logo{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gold)}
-.logo img{width:36px;height:36px;border-radius:9px;image-rendering:pixelated;flex:none}
+.logo img{width:46px;height:46px;flex:none;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(124,200,255,.3));transition:transform .3s}
+.logo:hover img{transform:rotate(-8deg) scale(1.06)}
 .logo img.broken{display:none}
 .logo span{white-space:nowrap}
 .logo b{color:#fff;font-weight:400}
@@ -639,7 +641,7 @@ const CONFIG={
     holobridge:"https://xnovamc.github.io/xnova-holobridge/",
     partner:""                                   // enlace de afiliado (hosting, etc.)
   },
-  logo:"img/logo.gif|"+CF+"avatars/thumbnails/2239/629/256/256/639311710108436931.gif",
+  logo:"img/logo.png",
   heroImg:"img/hero.mp4",
   heroVids:["img/hero.mp4","img/combate.mp4","img/remastered.mp4","img/tridente.mp4","img/mineria.mp4"],
   heroFallback:"img/hero.jpg",
