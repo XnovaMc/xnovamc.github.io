@@ -41,7 +41,7 @@ button{font:inherit}
 img.broken{visibility:hidden}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
 /* ---------- NAV ---------- */
@@ -231,11 +231,15 @@ video{display:block;width:100%;height:100%;object-fit:cover;background:#0b1224}
 
 /* Gallery */
 .gtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.gal{columns:3 260px;column-gap:14px}
-.gal .g{break-inside:avoid;margin-bottom:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,var(--blue2),#0d1124);cursor:zoom-in;position:relative;min-height:120px}
-.gal .g img{width:100%;height:auto;transition:transform .5s}
-.gal .g.v{aspect-ratio:auto}
-.gal .g.v video{height:auto}
+@media(max-width:700px){.gtabs,#filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:-22px;margin-right:-22px;padding:2px 22px;scroll-snap-type:x proximity}
+ .gtabs::-webkit-scrollbar,#filters::-webkit-scrollbar{display:none}.gtabs .chip,#filters .chip{flex:none;scroll-snap-align:start;white-space:nowrap}
+ .sec-head{gap:14px}.sec-head .filters{width:100%}}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal .g.xtra{display:none}
+.gal .g.pop{animation:pdIn .45s ease both}
+.galmore{display:flex;justify-content:center;margin-top:22px}
+.gal .g{aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,var(--blue2),#0d1124);cursor:zoom-in;position:relative}
+.gal .g img,.gal .g video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gal .g.v video,.cover video,.fimg video{object-position:50% 72%}
 .pdgal .pg.v img{object-position:50% 72%}
 .gal .g:hover img{transform:scale(1.04)}
@@ -366,7 +370,7 @@ a.cp:hover{border-color:var(--line2)}
 .comm .commhead p{color:var(--muted);font-size:15px;margin-bottom:20px}
 .supbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:20px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(240,192,64,.12),rgba(124,200,255,.08));border:1px solid rgba(240,192,64,.3)}
 .supbar b{display:block;font-size:17px}.supbar span{font-size:14px;color:var(--muted)}
-.supbtns{display:flex;gap:10px;flex-wrap:wrap}.supbtns .btn svg{width:18px;height:18px}
+.supbtns{display:flex;gap:10px;flex-wrap:wrap}.supbtns .btn,.supbtns .btn span{color:#1a1300;font-size:15px;font-weight:800}.supbtns .btn svg{width:20px;height:20px;background:#fff;border-radius:6px;padding:2px}
 @media(max-width:700px){.list.grid2{grid-template-columns:1fr}.supbar{flex-direction:column;align-items:flex-start}}
 button.item{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);transition:.2s}
@@ -435,14 +439,14 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
   .hero-bg{inset:auto;top:0;left:0;right:0;height:calc(56vw + 130px)}
   .hero:after{background:linear-gradient(180deg,rgba(8,9,15,.35) 0,rgba(8,9,15,0) 70px,rgba(8,9,15,0) calc(56vw + 10px),rgba(8,9,15,.92) calc(56vw + 110px),var(--bg) calc(56vw + 160px))}
   .helpgrid{grid-template-columns:1fr}
-  .gal{columns:2;column-gap:10px}.gal .g{margin-bottom:10px}
+  .gal{grid-template-columns:repeat(2,1fr);gap:10px}
   .hero-stack{display:none}
   .counter{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:14px}
   .counter b{font-size:26px}
   .grid,.compat,.news,.install,.feats{grid-template-columns:1fr}
   section{padding:56px 0}
   .holo{padding:26px}.featured .fbody{padding:24px}
-  .fgrid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr;gap:26px 18px}.fgrid>.fbrand{grid-column:1/-1}
   .cta{padding:40px 22px}
   .lb .pv,.lb .nx{top:auto;bottom:70px;translate:none}
 }
@@ -453,7 +457,7 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
 
 <nav id="nav">
   <div class="wrap">
-    <a href="#top" class="logo"><img id="navLogo" alt=""><span class="brand">Xnova <b>Studios</b></span></a>
+    <a href="#top" class="logo"><img id="navLogo" alt=""><span class="brand notranslate" translate="no">Xnova <b>Studios</b></span></a>
     <div class="links" id="links">
       <a href="#galeria" data-t="n_gal">Galería</a>
       <a href="#proyectos" data-t="n_proj">Proyectos</a>
@@ -515,6 +519,7 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
     </div>
     <div class="gtabs" id="gtabs"></div>
     <div class="gal rv" id="gal"></div>
+    <div class="galmore"><button class="btn btn-dark hidden" id="galMore" type="button"></button></div>
   </div>
 </section>
 
@@ -598,7 +603,7 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand">
-        <a href="#top" class="logo"><img id="footLogo" alt=""><span class="brand">Xnova <b>Studios</b></span></a>
+        <a href="#top" class="logo"><img id="footLogo" alt=""><span class="brand notranslate" translate="no">Xnova <b>Studios</b></span></a>
         <p data-t="f_about">Creador de packs, animaciones y herramientas para Minecraft Bedrock. Xnova Studios.</p>
         <div class="socials" id="socials"></div>
       </div>
@@ -809,7 +814,7 @@ es:{n_comp:"Compatibles",m_title:"Packs compatibles",cp_title:n=>`${n} packs com
  q_eye:"Preguntas frecuentes",
  co_title:"Únete a la comunidad",co_sub:"Avances, betas, reportes de bugs y votaciones para lo que viene.",
  su_title:"Apoya Xnova",su_sub:"Todos mis packs son gratis. Si te gustan, tu apoyo me ayuda a seguir creando.",
- du_ok:"¡Copiado!",dm_title:"Hablemos",dm_sub:"Agrégame en Discord y escríbeme por privado con tu idea, plazo y presupuesto.",dm_lbl:"Mi usuario de Discord",dm_copy:"Copiar",dm_s1:"Copia mi usuario.",dm_s2:"En Discord ve a Agregar amigo y pégalo.",dm_s3:"Escríbeme cuando aceptes la solicitud.",dm_srv:"O entra a mi servidor LA NOVIZA →",n_gal:"Galería",g_eye:"Galería",g_title:"Videos, capturas y GIFs",g_sub:"Toca cualquiera para verlo en grande.",d_s:"LA NOVIZA · casi 9.000 miembros",y_s:"Videos y tutoriales",t_s:"Clips y avances",g_s:"Herramientas y código",
+ du_ok:"¡Copiado!",dm_title:"Hablemos",dm_sub:"Agrégame en Discord y escríbeme por privado con tu idea, plazo y presupuesto.",dm_lbl:"Mi usuario de Discord",dm_copy:"Copiar",dm_s1:"Copia mi usuario.",dm_s2:"En Discord ve a Agregar amigo y pégalo.",dm_s3:"Escríbeme cuando aceptes la solicitud.",dm_srv:"O entra a mi servidor LA NOVIZA →",n_gal:"Galería",g_eye:"Galería",g_title:"Videos, capturas y GIFs",g_sub:"Toca cualquiera para verlo en grande.",g_more:"Ver más",g_less:"Ver menos",d_s:"LA NOVIZA · casi 9.000 miembros",y_s:"Videos y tutoriales",t_s:"Clips y avances",g_s:"Herramientas y código",
  k_s:"Un café o una membresía",p_s:"Donación directa",so_s:"Para Indonesia y el sudeste asiático",
  pa_title:"¿Quieres un servidor de Minecraft?",pa_sub:"Espacio para tu partner de hosting o anuncio patrocinado.",pa_cta:"Ver oferta",
  cta_title:"Dale vida a tu Minecraft",cta_sub:"Más de 2,7 millones de descargas. Únete a los jugadores que ya usan Xnova.",cta_dc:"Entrar al Discord",
@@ -838,7 +843,7 @@ en:{n_comp:"Compatible",m_title:"Compatible packs",cp_title:n=>`${n} packs compa
  q_eye:"FAQ",
  co_title:"Join the community",co_sub:"Sneak peeks, betas, bug reports and votes on what comes next.",
  su_title:"Support Xnova",su_sub:"All my packs are free. If you enjoy them, your support helps me keep creating.",
- du_ok:"Copied!",dm_title:"Let's talk",dm_sub:"Add me on Discord and DM me your idea, timeline and budget.",dm_lbl:"My Discord username",dm_copy:"Copy",dm_s1:"Copy my username.",dm_s2:"In Discord, go to Add Friend and paste it.",dm_s3:"Message me once the request is accepted.",dm_srv:"Or join my server LA NOVIZA →",n_gal:"Gallery",g_eye:"Gallery",g_title:"Videos, screenshots & GIFs",g_sub:"Tap any to view it full size.",d_s:"LA NOVIZA · almost 9,000 members",y_s:"Videos & tutorials",t_s:"Clips & previews",g_s:"Tools & code",
+ du_ok:"Copied!",dm_title:"Let's talk",dm_sub:"Add me on Discord and DM me your idea, timeline and budget.",dm_lbl:"My Discord username",dm_copy:"Copy",dm_s1:"Copy my username.",dm_s2:"In Discord, go to Add Friend and paste it.",dm_s3:"Message me once the request is accepted.",dm_srv:"Or join my server LA NOVIZA →",n_gal:"Gallery",g_eye:"Gallery",g_title:"Videos, screenshots & GIFs",g_sub:"Tap any to view it full size.",g_more:"Show more",g_less:"Show less",d_s:"LA NOVIZA · almost 9,000 members",y_s:"Videos & tutorials",t_s:"Clips & previews",g_s:"Tools & code",
  k_s:"A coffee or a membership",p_s:"Direct donation",so_s:"For Indonesia & Southeast Asia",
  pa_title:"Want a Minecraft server?",pa_sub:"Space for your hosting partner or sponsored ad.",pa_cta:"See offer",
  cta_title:"Bring your Minecraft to life",cta_sub:"Over 2.7 million downloads. Join the players already using Xnova.",cta_dc:"Join the Discord",
@@ -906,13 +911,19 @@ function bindZoom(sel,list){document.querySelectorAll(sel).forEach((el,i)=>el.on
 function renderCounter(){$("counter").innerHTML=CONFIG.counter.map(c=>`<div><b>${esc(c.v)}</b><span>${esc(c[lang])}</span></div>`).join("")}
 function renderMarquee(){const w=CONFIG.marquee[lang];$("track").innerHTML=[...w,...w].map(x=>`<span>${esc(x)}</span>`).join("")}
 
+let galAll=false;
 function renderGallery(){
   if(!CONFIG.gallery[gtab])gtab=Object.keys(CONFIG.gallery)[0];
-  $("gtabs").innerHTML=Object.keys(CONFIG.gallery).map(k=>`<button class="chip ${gtab===k?"on":""}" data-g="${esc(k)}">${esc(k)}</button>`).join("");
-  document.querySelectorAll("#gtabs .chip").forEach(b=>b.onclick=()=>{gtab=b.dataset.g;renderGallery()});
+  $("gtabs").innerHTML=Object.keys(CONFIG.gallery).map(k=>`<button class="chip ${gtab===k?"on":""}" data-g="${esc(k)}" translate="no">${esc(k)}</button>`).join("");
+  document.querySelectorAll("#gtabs .chip").forEach(b=>b.onclick=()=>{gtab=b.dataset.g;galAll=false;renderGallery()});
   const list=CONFIG.gallery[gtab].map(([src,cap])=>({src,cap:cap||gtab}));
-  $("gal").innerHTML=list.map(g=>`<div class="g${isVid(g.src)?" v":""}">${isVid(g.src)?VID(g.src,g.cap):`<img ${IMG(g.src)} alt="${esc(g.cap)}" loading="lazy">`}${g.cap&&g.cap!==gtab&&g.cap!=="GIF"?`<span>${esc(g.cap)}</span>`:""}</div>`).join("");
+  const LIM=6;
+  $("gal").innerHTML=list.map((g,i)=>`<div class="g${isVid(g.src)?" v":""}${!galAll&&i>=LIM?" xtra":""}">${isVid(g.src)?VID(g.src,g.cap):`<img ${IMG(g.src)} alt="${esc(g.cap)}" loading="lazy">`}${g.cap&&g.cap!==gtab&&g.cap!=="GIF"?`<span>${esc(g.cap)}</span>`:""}</div>`).join("");
   bindZoom("#gal .g",list);watchVideos();
+  const extra=list.length-LIM,mb=$("galMore");
+  mb.classList.toggle("hidden",extra<=0);
+  mb.textContent=galAll?t("g_less"):t("g_more")+" ("+extra+")";
+  mb.onclick=()=>{galAll=!galAll;if(galAll){$("gal").querySelectorAll(".xtra").forEach((x,k)=>{x.classList.remove("xtra");x.style.animationDelay=(k*40)+"ms";x.classList.add("pop")});mb.textContent=t("g_less")}else{renderGallery();$("galeria").scrollIntoView({behavior:"smooth",block:"start"})}};
 }
 function renderFilters(){
   $("filters").innerHTML=["all","pack","tool"].map(k=>`<button class="chip ${filter===k?"on":""}" data-f="${k}">${t("f_"+k)}</button>`).join("");
@@ -937,7 +948,7 @@ function card(p){
   const btn=p.link?`<a class="mini" href="${esc(p.link)}" target="_blank" rel="noopener">${label}</a>`:`<span class="mini off">${t("soon")}</span>`;
   const dls=p.dl?`<span class="dls">${dlIcon}${esc(p.dl)} ${t("downloads")}</span>`:"<span></span>";
   return `<article class="card" data-name="${esc(p.name)}"><div class="cover">${sliderHTML(p)}${icon}${p.tag?`<span class="tagb">${esc(p.tag)}</span>`:""}</div>
-    <div class="body"><h3>${esc(p.name)}</h3><p>${esc(p[lang])}</p>${moreBlock(p)}<button class="more" type="button"><span>${t("more")}</span>${chev}</button><div class="meta">${dls}${btn}</div></div></article>`;
+    <div class="body"><h3 translate="no">${esc(p.name)}</h3><p>${esc(p[lang])}</p>${moreBlock(p)}<button class="more" type="button"><span>${t("more")}</span>${chev}</button><div class="meta">${dls}${btn}</div></div></article>`;
 }
 let sel=(CONFIG.projects.find(p=>p.featured)||CONFIG.projects[0]).name,openP=null;
 function galFor(p){return CONFIG.gallery[p.gal||p.name]||[]}
@@ -997,7 +1008,7 @@ function renderProjects(){setTimeout(watchVideos,0);
     const {pill,btn,dls}=detailBody(f,g);
     const icon=f.icon?`<div class="ficon"><img ${IMG(f.icon)} alt=""></div>`:"";
     $("featured").innerHTML=`<div class="fimg">${sliderHTML(f)}${icon}</div>
-      <div class="fbody"><span class="pill">${pill}${f.tag?" · "+esc(f.tag):""}</span><h3>${esc(f.name)}</h3><p>${esc(f[lang])}</p>
+      <div class="fbody"><span class="pill">${pill}${f.tag?" · "+esc(f.tag):""}</span><h3 translate="no">${esc(f.name)}</h3><p>${esc(f[lang])}</p>
       ${moreBlock(f)}<button class="more" type="button"><span>${t("more")}</span>${chev}</button>
       <div class="meta">${dls}${btn}</div></div>`;
     bindMore($("featured"),f);
@@ -1047,7 +1058,7 @@ function renderCompatGrid(){
   $("cTitle").textContent=t("cp_title",n);$("openListTxt").textContent=t("cp_all",n);
   const one=CONFIG.compat.map(c=>{
     const img=c.svg?`<div class="mi svgi">${COVERS[c.svg]}</div>`:c.img?`<img ${IMG(c.img)} alt="" loading="lazy">`:MONO(c.name);
-    const inner=`${img}<b>${esc(c.name)}</b><small>${esc(c.by)}${c.dl?` · ⬇ ${esc(c.dl)}`:""}</small><span class="st ${c.status}">${t(c.status)}</span>`;
+    const inner=`${img}<b translate="no">${esc(c.name)}</b><small>${esc(c.by)}${c.dl?` · ⬇ ${esc(c.dl)}`:""}</small><span class="st ${c.status}">${t(c.status)}</span>`;
     return c.link?`<a class="ci" href="${esc(c.link)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="ci">${inner}</div>`;
   }).join("");
   const dup=one.replace(/<a class="ci"/g,'<a class="ci" aria-hidden="true" tabindex="-1"');
