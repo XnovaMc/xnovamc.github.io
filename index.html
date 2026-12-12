@@ -157,25 +157,22 @@ h2{font-size:clamp(30px,4.2vw,50px);font-weight:900;letter-spacing:-1.2px;line-h
 .featured h3{font-size:30px;font-weight:900;letter-spacing:-.5px}
 .featured p{color:var(--soft)}
 .pill{align-self:flex-start;font-size:11px;font-weight:900;padding:5px 10px;border-radius:8px;background:rgba(245,197,66,.15);color:var(--gold);letter-spacing:.5px;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;grid-auto-flow:row dense}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
 .card{cursor:pointer}
-.card.open{grid-column:span 2;grid-row:span 2;display:grid;grid-template-columns:1fr;align-content:start;cursor:default;scroll-margin-top:90px;border-color:rgba(124,200,255,.6);box-shadow:0 0 0 2px rgba(124,200,255,.25);animation:pdIn .35s ease}
-.card.open .cmedia{display:flex;flex-direction:column;gap:10px;padding:14px;min-width:0}
-.card.open .cmedia .cover{border-radius:16px;cursor:zoom-in}
-.card.open .cothumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.card.open .cothumbs .pg{aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,var(--blue2),#0d1124);cursor:zoom-in;position:relative}
-.card.open .cothumbs .pg img{width:100%;height:100%;object-fit:cover}
-.card.open .cothumbs .pg i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.card.open{position:relative}
-.card.open .cothumbs .pg i.more{background:rgba(8,9,15,.6);font-size:20px;font-weight:900}
-.card.open .pdx{top:22px;right:22px}
-.card.open .body{position:static;padding:22px 26px 24px;display:flex;flex-direction:column;gap:10px}
-.card.open .fl{display:grid;gap:6px}
-.card.open .icon{bottom:14px}
-@media(max-width:1020px){.card.open{grid-row:auto}}
-@media(max-width:700px){.card.open{grid-column:auto}}
-@media(max-width:820px){.card.open{grid-template-columns:1fr}.card.open .body{padding:22px 20px}.card.open .cothumbs{grid-template-columns:repeat(4,1fr)}}
-.card.open .more{color:var(--blue)}
+.mwrap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .35s ease,margin .45s;margin-top:-4px}
+.mwrap>.min{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:10px}
+.open .mwrap{grid-template-rows:1fr;opacity:1;margin-top:2px}
+.more{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:none;border:0;padding:4px 0;font:inherit;font-size:13px;font-weight:800;color:var(--gold);cursor:pointer}
+.more svg{transition:transform .35s}.open .more svg{transform:rotate(180deg)}
+.gt{font-size:13px;color:var(--muted)}
+.cothumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.featured .cothumbs{grid-template-columns:repeat(3,1fr)}
+.cothumbs .pg{aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,var(--blue2),#0d1124);cursor:zoom-in;position:relative}
+.cothumbs .pg img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.cothumbs .pg:hover img{transform:scale(1.06)}
+.cothumbs .pg i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.cothumbs .pg i.plus{background:rgba(8,9,15,.6);font-size:18px;font-weight:900;color:#fff}
+.card.open{border-color:rgba(124,200,255,.55);box-shadow:0 0 0 2px rgba(124,200,255,.2)}
+.featured.open{border-color:rgba(124,200,255,.45)}
 .pdetail{grid-column:1/-1;position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;background:var(--card);border:1px solid rgba(124,200,255,.35);border-radius:24px;padding:26px;animation:pdIn .35s ease}
 @keyframes pdIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .pdinfo{display:flex;flex-direction:column;gap:12px}.pdinfo h3{font-size:26px;font-weight:900}.pdinfo p{color:var(--soft)}
@@ -188,7 +185,7 @@ h2{font-size:clamp(30px,4.2vw,50px);font-weight:900;letter-spacing:-1.2px;line-h
 .pdgal .pg.nog{grid-column:1/-1;aspect-ratio:16/7;cursor:default}
 .pdx{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:11px;background:var(--bg2);border:1px solid var(--line2);color:var(--text);cursor:pointer;z-index:2}
 @media(max-width:820px){.pdetail{grid-template-columns:1fr;padding:20px}.pdgal{grid-template-columns:repeat(3,1fr)}.pdgal .pg:first-child{grid-column:1/-1;grid-row:auto}}
-.card .more{font-size:12px;font-weight:800;color:var(--gold)}
+
 .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:4px}
 .thumbs div{aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,var(--blue2),#0d1124);cursor:zoom-in}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -403,7 +400,7 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
 .lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%;translate:0 -50%}.lb .nx{right:18px;top:50%;translate:0 -50%}
 
 /* Back to top */
-.top{position:fixed;right:18px;bottom:18px;z-index:70;width:46px;height:46px;border-radius:14px;background:var(--gold);color:#1a1300;border:0;font-size:20px;font-weight:900;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.top{position:fixed;right:18px;bottom:18px;z-index:70;width:46px;height:46px;display:grid;place-items:center;padding:0;line-height:0;border-radius:14px;background:var(--gold);color:#1a1300;border:0;font-size:20px;font-weight:900;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .top.show{opacity:1;pointer-events:auto}
 
 @media(max-width:1020px){
@@ -450,7 +447,7 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
       <a href="#proyectos" data-t="n_proj">Proyectos</a>
       <a href="#compatibilidad" data-t="n_comp">Compatibles</a>
       <a href="#instalar" data-t="n_inst">Ayuda</a>
-      <a href="#holobridge">HoloBridge</a>
+      <a href="https://xnovamc.github.io/xnova-holobridge/" target="_blank" rel="noopener">HoloBridge ↗</a>
       <a href="#contacto" data-t="n_cont">Contacto</a>
     </div>
     <div class="navr">
@@ -533,30 +530,6 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
     <div class="cfoot">
       <button class="btn btn-dark" id="openList" type="button"><span id="openListTxt">Ver la lista completa</span></button>
       <a class="btn btn-dark" id="cAdd" target="_blank" rel="noopener" data-t="c_addcta">¿Hiciste uno? Avísame</a>
-    </div>
-  </div>
-</section>
-
-<!-- HOLOBRIDGE -->
-<section id="holobridge" style="padding-top:0">
-  <div class="wrap">
-    <div class="holo rv">
-      <div>
-        <div class="eyebrow" data-t="hb_eye">Herramienta web gratuita</div>
-        <h2>Xnova HoloBridge</h2>
-        <p class="sub" data-t="hb_sub">Haz que tus packs de HoloPrint funcionen con Xnova Remastered y en vanilla, sin tocar archivos.</p>
-        <div class="steps">
-          <div class="step"><i>1</i><span data-t="hb1">Abre HoloBridge y suelta tu .mcpack de HoloPrint.</span></div>
-          <div class="step"><i>2</i><span data-t="hb2">Descarga el pack parcheado, con modo Xnova y modo Vanilla.</span></div>
-          <div class="step"><i>3</i><span data-t="hb3">Actívalo en tu mundo junto con Xnova Remastered.</span></div>
-        </div>
-        <a class="btn btn-gold" id="holoBtn" target="_blank" rel="noopener"><span data-t="hb_cta">Abrir HoloBridge</span> →</a>
-      </div>
-      <div class="mock">
-        <div class="bar"><i></i><i></i><i></i><span>xnovamc.github.io/xnova-holobridge</span></div>
-        <div class="drop"><b data-t="hb_drop">Suelta tu .mcpack aquí</b><span>holoprint_build.mcpack</span></div>
-        <div class="out"><span class="on">Xnova</span><span>Vanilla</span></div>
-      </div>
     </div>
   </div>
 </section>
@@ -658,7 +631,7 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
   <button class="nx" id="lbN" aria-label="Siguiente">›</button>
   <div class="cap" id="lbCap"></div>
 </div>
-<button class="top" id="toTop" aria-label="Arriba">↑</button>
+<button class="top" id="toTop" aria-label="Arriba"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script>
 /* =========================================================
@@ -781,9 +754,7 @@ const CONFIG={
     {name:"Better 3D Ores",by:"Raylo",group:"community",status:"ok",img:CF+"avatars/thumbnails/2070/474/256/256/639259710267267710.png",
      es:"Minerales y recursos en 3D. Su autor lo marca compatible con Xnova.",en:"3D ores and resources. Its author lists it as Xnova compatible.",link:"https://www.curseforge.com/minecraft-bedrock/texture-packs/better-3d-ores",dl:"5.9K"},
     {name:"Better A&S tools",by:"RIKY_MAFFIN",group:"community",status:"opt",img:CF+"avatars/thumbnails/2047/558/256/256/639250070113932417.png",
-     es:"Herramientas mejoradas. Lista a Xnova Remastered como dependencia opcional.",en:"Upgraded tools. Lists Xnova Remastered as an optional dependency.",link:"https://www.curseforge.com/minecraft-bedrock/texture-packs/riky-maffin-a-s-tools-bedrock",dl:"11.9K"},
-    {name:"HoloPrint",by:"Xnova HoloBridge",group:"tool",status:"part",img:"",svg:"holo",
-     es:"Funciona usando Xnova HoloBridge. Los botones del HUD solo funcionan en modo Vanilla.",en:"Works through Xnova HoloBridge. HUD buttons only work in Vanilla mode.",link:"https://xnovamc.github.io/xnova-holobridge/"}
+     es:"Herramientas mejoradas. Lista a Xnova Remastered como dependencia opcional.",en:"Upgraded tools. Lists Xnova Remastered as an optional dependency.",link:"https://www.curseforge.com/minecraft-bedrock/texture-packs/riky-maffin-a-s-tools-bedrock",dl:"11.9K"}
   ],
 
   skills:["Molang","Animation controllers","Attachables","RenderDragon","Blockbench","JSON UI","Python"],
@@ -812,7 +783,7 @@ es:{n_comp:"Compatibles",m_title:"Packs compatibles",cp_title:n=>`${n} packs com
  sp_title:"Personalizable de todas las formas posibles",
  nw_eye:"Novedades",nw_title:"Lo nuevo en la 1.4",nw_sub:"La actualización más grande de Xnova Remastered hasta ahora.",
  p_eye:"Proyectos",p_title:"Todo lo que he creado",f_all:"Todos",f_pack:"Packs",f_tool:"Herramientas",
- open:"Abrir",soon:"Pronto",downloads:"descargas",ad:"Espacio para anuncio",flag:"Proyecto principal",p_hint:"Toca cualquier proyecto para ver su información.",more:"Ver info →",type_pack:"Resource pack",type_tool:"Herramienta",gal_t:"Galería",
+ open:"Abrir",soon:"Pronto",downloads:"descargas",ad:"Espacio para anuncio",flag:"Proyecto principal",p_hint:"Toca cualquier proyecto para ver su información.",more:"Ver detalles",less:"Ocultar detalles",type_pack:"Resource pack",type_tool:"Herramienta",gal_t:"Galería",
  g_eye:"Galería",g_title:"Capturas y GIFs",
  i_eye:"Ayuda",i_title:"Instalar y preguntas frecuentes",i_sub:"Tarda menos de un minuto.",
  c_eye:"Compatibilidad",c_title:"Funciona con Xnova",c_sub:"De Xnova y de otros creadores de la comunidad.",
@@ -841,7 +812,7 @@ en:{n_comp:"Compatible",m_title:"Compatible packs",cp_title:n=>`${n} packs compa
  sp_title:"Customizable in every possible way",
  nw_eye:"What's new",nw_title:"New in 1.4",nw_sub:"The biggest Xnova Remastered update so far.",
  p_eye:"Projects",p_title:"Everything I've made",f_all:"All",f_pack:"Packs",f_tool:"Tools",
- open:"Open",soon:"Soon",downloads:"downloads",ad:"Ad space",flag:"Main project",p_hint:"Tap any project to see its details.",more:"See details →",type_pack:"Resource pack",type_tool:"Tool",gal_t:"Gallery",
+ open:"Open",soon:"Soon",downloads:"downloads",ad:"Ad space",flag:"Main project",p_hint:"Tap any project to see its details.",more:"See details",less:"Hide details",type_pack:"Resource pack",type_tool:"Tool",gal_t:"Gallery",
  g_eye:"Gallery",g_title:"Screenshots & GIFs",
  i_eye:"Help",i_title:"Install & FAQ",i_sub:"Takes less than a minute.",
  c_eye:"Compatibility",c_title:"Works with Xnova",c_sub:"By Xnova and other creators in the community.",
@@ -935,15 +906,21 @@ function renderFilters(){
   $("filters").innerHTML=["all","pack","tool"].map(k=>`<button class="chip ${filter===k?"on":""}" data-f="${k}">${t("f_"+k)}</button>`).join("");
   document.querySelectorAll("#filters .chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderFilters();renderProjects()});
 }
+function moreBlock(p,g,n){
+  const fl=p.feat?`<ul class="fl">${p.feat[lang].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  const th=g.length?`<b class="gt">${t("gal_t")} · ${g.length}</b><div class="cothumbs">${g.slice(0,n).map((x,i)=>`<div class="pg${isVid(x.src)?" v":""}">${isVid(x.src)?`<img src="${esc(poster(x.src))}" alt="" loading="lazy">`:`<img ${IMG(x.src)} alt="" loading="lazy">`}${i===n-1&&g.length>n?`<i class="plus">+${g.length-n}</i>`:(isVid(x.src)?"<i>▶</i>":"")}</div>`).join("")}</div>`:"";
+  return `<div class="mwrap"><div class="min">${fl}${th}</div></div>`;
+}
+const chev=`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
 function card(p){
+  const g=galFor(p).map(([src,cap])=>({src,cap:cap||p.name}));
   const cover=coverHTML(p,p.name);
   const icon=p.icon?`<div class="icon"><img ${IMG(p.icon)} alt=""></div>`:"";
   const label=p.type==="tool"?t("open"):t("dl");
   const btn=p.link?`<a class="mini" href="${esc(p.link)}" target="_blank" rel="noopener">${label}</a>`:`<span class="mini off">${t("soon")}</span>`;
   const dls=p.dl?`<span class="dls">${dlIcon}${esc(p.dl)} ${t("downloads")}</span>`:"<span></span>";
-  const fl=p.feat?`<ul class="fl">${p.feat[lang].slice(0,3).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:"";
-  return `<article class="card" data-name="${esc(p.name)}"><div class="cover" data-src="${esc(p.cover)}">${cover}${icon}${p.tag?`<span class="tagb">${esc(p.tag)}</span>`:""}</div>
-    <div class="body"><h3>${esc(p.name)}</h3><p>${esc(p[lang])}</p>${fl}<span class="more">${t("more")}</span><div class="meta">${dls}${btn}</div></div></article>`;
+  return `<article class="card" data-name="${esc(p.name)}"><div class="cover">${cover}${icon}${p.tag?`<span class="tagb">${esc(p.tag)}</span>`:""}</div>
+    <div class="body"><h3>${esc(p.name)}</h3><p>${esc(p[lang])}</p>${moreBlock(p,g,4)}<button class="more" type="button"><span>${t("more")}</span>${chev}</button><div class="meta">${dls}${btn}</div></div></article>`;
 }
 let sel=(CONFIG.projects.find(p=>p.featured)||CONFIG.projects[0]).name,openP=null;
 function galFor(p){return CONFIG.gallery[p.gal||p.name]||[]}
@@ -953,53 +930,34 @@ function detailBody(f,g){
   const dls=f.dl?`<span class="dls">${dlIcon}${esc(f.dl)} ${t("downloads")}</span>`:"<span></span>";
   return {pill,btn,dls};
 }
-function cardOpen(p){
+function bindMore(el,p){
   const g=galFor(p).map(([src,cap])=>({src,cap:cap||p.name}));
-  const {pill,btn,dls}=detailBody(p,g);
-  const icon=p.icon?`<div class="icon"><img ${IMG(p.icon)} alt=""></div>`:"";
-  const thumbs=g.length?`<div class="cothumbs">${g.slice(0,4).map((x,i)=>`<div class="pg${isVid(x.src)?" v":""}">${isVid(x.src)?`<img src="${esc(poster(x.src))}" alt="">`:`<img ${IMG(x.src)} alt="" loading="lazy">`}${i===3&&g.length>4?`<i class="more">+${g.length-4}</i>`:(isVid(x.src)?"<i>▶</i>":"")}</div>`).join("")}</div>`:"";
-  return `<article class="card open" data-name="${esc(p.name)}"><div class="cmedia"><div class="cover">${coverHTML(p,p.name)}${icon}${p.tag?`<span class="tagb">${esc(p.tag)}</span>`:""}</div>${thumbs}</div>
-    <div class="body"><button class="pdx" type="button" aria-label="Cerrar">✕</button><span class="pill">${pill}${p.tag?" · "+esc(p.tag):""}</span><h3>${esc(p.name)}</h3><p>${esc(p[lang])}</p>
-    ${p.feat?`<ul class="fl">${p.feat[lang].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="meta">${dls}${btn}</div></div></article>`;
+  const big=g.length?g:(p.cover?[{src:p.cover,cap:p.name}]:[]);
+  const toggle=()=>{const o=el.classList.toggle("open");const b=el.querySelector(".more span");if(b)b.textContent=o?t("less"):t("more");
+    if(o){setTimeout(()=>{const r=el.getBoundingClientRect();if(r.bottom>innerHeight)el.scrollIntoView({behavior:"smooth",block:"nearest"})},460)}};
+  el.querySelectorAll(".cothumbs .pg").forEach((x,i)=>x.onclick=e=>{e.stopPropagation();openLB(g,i)});
+  const cv=el.querySelector(".cover,.fimg");
+  if(cv)cv.onclick=e=>{e.stopPropagation();if(el.classList.contains("open")&&big.length)openLB(big,0);else toggle()};
+  el.onclick=e=>{if(e.target.closest("a"))return;toggle()};
 }
 function renderProjects(){setTimeout(watchVideos,0);
   const inF=p=>filter==="all"||p.type===filter;
-  let f=CONFIG.projects.find(p=>p.featured&&inF(p));
-  $("featured").classList.toggle("hidden",!f);
+  const f=CONFIG.projects.find(p=>p.featured&&inF(p));
+  $("featured").classList.toggle("hidden",!f);$("featured").classList.remove("open");
   if(f){
-    sel=f.name;
     const g=galFor(f).map(([src,cap])=>({src,cap:cap||f.name}));
     const {pill,btn,dls}=detailBody(f,g);
     const icon=f.icon?`<div class="ficon"><img ${IMG(f.icon)} alt=""></div>`:"";
-    const thumbs=g.length>1?`<b style="font-size:13px;color:var(--muted);margin-top:6px">${t("gal_t")} · ${g.length}</b><div class="thumbs">${g.slice(0,6).map(x=>`<div><img ${IMG(isVid(x.src)?poster(x.src):x.src)} alt="" loading="lazy"></div>`).join("")}</div>`:"";
     $("featured").innerHTML=`<div class="fimg">${coverHTML(f,f.name)}${icon}</div>
       <div class="fbody"><span class="pill">${pill}${f.tag?" · "+esc(f.tag):""}</span><h3>${esc(f.name)}</h3><p>${esc(f[lang])}</p>
-      ${f.feat?`<ul class="fl">${f.feat[lang].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${thumbs}
+      ${moreBlock(f,g,6)}<button class="more" type="button"><span>${t("more")}</span>${chev}</button>
       <div class="meta">${dls}${btn}</div></div>`;
-    const big=g.length?g:(f.cover?[{src:f.cover,cap:f.name}]:[]);
-    const fi=$("featured").querySelector(".fimg"); if(big.length) fi.onclick=()=>openLB(big,0); else fi.style.cursor="default";
-    $("featured").querySelectorAll(".thumbs div").forEach((d,i)=>d.onclick=()=>openLB(g,i));
+    bindMore($("featured"),f);
   }
   const list=CONFIG.projects.filter(p=>p!==f&&inF(p));
-  if(openP&&!list.some(p=>p.name===openP))openP=null;
-  $("grid").innerHTML=list.map(p=>p.name===openP?cardOpen(p):card(p)).join("");
-  $("grid").querySelectorAll(".card").forEach(c=>{
-    const p=CONFIG.projects.find(x=>x.name===c.dataset.name);
-    if(c.classList.contains("open")){
-      const g=galFor(p).map(([src,cap])=>({src,cap:cap||p.name}));
-      const big=g.length?g:(p.cover?[{src:p.cover,cap:p.name}]:[]);
-      const cv=c.querySelector(".cover");if(big.length)cv.onclick=e=>{e.stopPropagation();openLB(big,0)};else cv.style.cursor="default";
-      c.querySelectorAll(".cothumbs .pg").forEach((el,i)=>el.onclick=e=>{e.stopPropagation();openLB(g,i)});
-      c.querySelector(".pdx").onclick=e=>{e.stopPropagation();openP=null;renderProjects();};
-      c.onclick=e=>{if(e.target.closest("a,button,.cover,.pg"))return;openP=null;renderProjects()};
-    }else c.onclick=e=>{
-      if(e.target.closest("a"))return;
-      openP=c.dataset.name;renderProjects();
-      const oc=$("grid").querySelector(".card.open");if(oc){const r=oc.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)oc.scrollIntoView({behavior:"smooth",block:"start"})}
-    };
-  });
+  $("grid").innerHTML=list.map(card).join("");
+  $("grid").querySelectorAll(".card").forEach(c=>bindMore(c,CONFIG.projects.find(x=>x.name===c.dataset.name)));
 }
-
 function renderInstall(){$("install").innerHTML=CONFIG.install.map(s=>`<div class="isx"><b>${esc(s[lang][0])}</b><p>${esc(s[lang][1])}</p></div>`).join("")}
 
 const MONO=n=>`<div class="mi mono">${esc(n.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase())}</div>`;
@@ -1048,7 +1006,7 @@ function renderCompatGrid(){
   $("cgrid").innerHTML=one+dup+dup+dup;
 }
 function renderCompatList(){
-  $("cfilters").innerHTML=["all",...G].map(k=>`<button class="chip ${cfilter===k?"on":""}" data-c="${k}">${t("cf_"+k)}</button>`).join("");
+  $("cfilters").innerHTML=["all",...G.filter(g=>CONFIG.compat.some(c=>c.group===g))].map(k=>`<button class="chip ${cfilter===k?"on":""}" data-c="${k}">${t("cf_"+k)}</button>`).join("");
   document.querySelectorAll("#cfilters .chip").forEach(b=>b.onclick=()=>{cfilter=b.dataset.c;renderCompatList()});
   $("csearch").placeholder=t("c_search");
   const q=cq.trim().toLowerCase();
@@ -1098,7 +1056,7 @@ function renderContact(){
   $("fProj").innerHTML=CONFIG.projects.filter(p=>p.link).map(p=>`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join("");
   const com=[["Discord","discord"],["YouTube","youtube"],["TikTok","tiktok"],["CurseForge","curseforge"],["MCPEDL","mcpedl"],["GitHub","github"]].filter(([,k])=>L[k]);
   $("fCom").innerHTML=com.map(([n,k])=>`<a href="${esc(L[k])}" target="_blank" rel="noopener">${n}</a>`).join("");
-  $("fMore").innerHTML=`<a href="#instalar">${t("f_inst")}</a><a href="#faq">${t("f_faq")}</a><a href="#trabajos">${t("f_work")}</a><a href="#apoyo">${t("f_sup")}</a><a href="#holobridge">HoloBridge</a>`+(L.email?`<a href="mailto:${esc(L.email)}">${t("f_mail")}</a>`:"");
+  $("fMore").innerHTML=`<a href="#instalar">${t("f_inst")}</a><a href="#faq">${t("f_faq")}</a><a href="#trabajos">${t("f_work")}</a><a href="#apoyo">${t("f_sup")}</a><a href="${esc(L.holobridge)}" target="_blank" rel="noopener">HoloBridge</a>`+(L.email?`<a href="mailto:${esc(L.email)}">${t("f_mail")}</a>`:"");
 }
 
 function applyText(){
@@ -1172,7 +1130,7 @@ $("heroStack").innerHTML=CONFIG.heroStack.map((x,i)=>`<div class="sh sh${i+1} fl
 const main=L.remastered||L.curseforge;
 ["heroCF","navDl","ctaCF"].forEach(id=>setLink($(id),main));
 setLink($("ctaDC"),L.discord);setLink($("cAdd"),L.discord);setLink($("partnerBtn"),L.partner);$("partner").classList.toggle("hidden",!L.partner);
-$("holoBtn").href=L.holobridge;
+
 $("year").textContent=new Date().getFullYear();
 
 /* idioma */
