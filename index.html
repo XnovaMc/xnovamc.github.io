@@ -90,7 +90,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .btn-gold:hover{transform:translateY(-2px);filter:brightness(1.07)}
 .btn-dark{background:rgba(20,24,38,.85);border-color:var(--line2);color:#fff}
 .btn-dark:hover{border-color:var(--blue)}
-.counter{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:34px;margin-top:42px}
+.counter{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:34px;margin-top:42px}
 .counter b{display:block;font-size:30px;font-weight:900}
 .counter span{font-size:13px;color:var(--muted)}
 .hero-stack{position:relative;height:460px}
@@ -280,9 +280,11 @@ a.cp:hover{border-color:var(--line2)}
 .dmuser{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:14px 16px}
 .dmuser .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none}.dmuser .ic svg{width:24px;height:24px}
 .dmuser small{display:block;color:var(--muted);font-size:12px}.dmuser b{font-size:19px}
-.dmuser .btn{margin-left:auto;padding:10px 18px}
+.dmuser .btn{margin-left:auto;padding:10px 18px;flex:none;white-space:nowrap}
+.dmuser>div{min-width:0}.dmuser b{word-break:break-all}
+@media(max-width:520px){.dmuser{flex-wrap:wrap}.dmuser .btn{margin-left:0;width:100%;justify-content:center}.dmbox{padding:22px}.mhead h3{font-size:24px}}
 .dmsteps{margin:18px 0 18px 20px;color:var(--muted);font-size:14px;display:grid;gap:6px}
-.dmsrv{width:100%;justify-content:center}
+.dmsrv{width:100%;justify-content:center;text-align:center}
 .cfoot{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
 .modal{position:fixed;inset:0;z-index:150;background:rgba(4,6,12,.82);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
 .modal.open{display:flex}
@@ -411,7 +413,8 @@ footer{background:#06070c;border-top:1px solid var(--line);padding:64px 0 30px;m
   .helpgrid{grid-template-columns:1fr}
   .gal{columns:2;column-gap:10px}.gal .g{margin-bottom:10px}
   .hero-stack{display:none}
-  .counter{grid-template-columns:1fr 1fr;gap:20px}
+  .counter{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:14px}
+  .counter b{font-size:26px}
   .grid,.compat,.news,.install,.feats{grid-template-columns:1fr}
   section{padding:56px 0}
   .holo{padding:26px}.featured .fbody{padding:24px}
@@ -675,7 +678,6 @@ const CONFIG={
 
   counter:[
     {v:"2.7M+",es:"descargas",en:"downloads"},
-    {v:"640K",es:"al mes",en:"per month"},
     {v:"9K",es:"en Discord",en:"on Discord"},
     {v:"7.8K",es:"en TikTok",en:"on TikTok"}
   ],
